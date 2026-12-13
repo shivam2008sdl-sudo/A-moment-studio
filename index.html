@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="A Moment Studio'z — wedding photography, cinematic videography, pre-wedding and event photography.">
+  <title>A MOMENT STUDIO'Z | Save Your Memories</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #141414;
+      --gold: #d7ad55;
+      --gold-light: #f3d78e;
+      --text: #f7f4ed;
+      --muted: #b9b4a9;
+      --line: #30291d;
+      --green: #20c96b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, 90%); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,8,8,.96); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 82px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand img { display: block; width: 76px; height: 76px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 23px; }
+    .nav-links a { text-decoration: none; color: #eee8dc; font-size: 14px; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .menu-button {
+      display: none; color: var(--gold-light); background: transparent;
+      border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px;
+      font-size: 22px; cursor: pointer;
+    }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 11px 20px; border-radius: 5px;
+      background: var(--gold); color: #100d07; border: 1px solid var(--gold);
+      text-decoration: none; font-weight: 700; cursor: pointer;
+    }
+    .button:hover { background: var(--gold-light); border-color: var(--gold-light); }
+    .button-outline { background: transparent; color: var(--gold-light); }
+    .hero {
+      min-height: 590px; display: grid; place-items: center; text-align: center;
+      padding: 90px 20px;
+      background: linear-gradient(rgba(0,0,0,.70), rgba(0,0,0,.82)),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85') center/cover;
+    }
+    .eyebrow { color: var(--gold-light); letter-spacing: 4px; font-size: 12px; font-weight: 700; }
+    h1 { max-width: 850px; margin: 20px auto; font-size: clamp(38px, 7vw, 72px); line-height: 1.08; }
+    h1 span, .gold { color: var(--gold-light); }
+    .hero p { max-width: 650px; margin: 0 auto 28px; color: #e2ddd2; }
+    .button-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    section { padding: 82px 0; }
+    .section-heading { text-align: center; margin-bottom: 38px; }
+    .section-heading h2 { font-size: clamp(28px, 4vw, 42px); margin: 10px 0; }
+    .section-heading p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
+    .about-image { width: 100%; height: 390px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    .about-copy h2 { font-size: 34px; line-height: 1.2; margin: 12px 0 18px; }
+    .about-copy p { color: var(--muted); margin-bottom: 15px; }
+    .dark-section { background: #101010; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .card img { display: block; width: 100%; height: 220px; object-fit: cover; }
+    .card-copy { padding: 21px; }
+    .card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .service-card { padding: 25px; }
+    .service-icon { font-size: 32px; margin-bottom: 12px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gallery img { width: 100%; height: 260px; object-fit: cover; border-radius: 6px; display: block; }
+    .center { text-align: center; margin-top: 30px; }
+    .video-panel, .contact-panel {
+      text-align: center; background: linear-gradient(120deg, #211b0e, #0b0b0b);
+      border: 1px solid var(--line); border-radius: 10px; padding: 48px 24px;
+    }
+    .video-panel p, .contact-panel p { color: var(--muted); margin: 12px 0 22px; }
+    .booking-form {
+      max-width: 650px; margin: 0 auto; padding: 28px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+    }
+    .booking-form label { display: block; margin: 12px 0 5px; color: #e8dfcc; font-size: 14px; }
+    .booking-form input, .booking-form select, .booking-form textarea {
+      display: block; width: 100%; padding: 13px; border-radius: 5px;
+      background: #090909; color: white; border: 1px solid #514632;
+      font: inherit; font-size: 15px;
+    }
+    .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
+      outline: 2px solid var(--gold); outline-offset: 1px;
+    }
+    .booking-form .button { width: 100%; margin-top: 18px; }
+    .form-note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+    .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; }
+    footer { padding: 38px 0; text-align: center; border-top: 1px solid var(--line); background: #030303; }
+    .footer-logo { width: 95px; height: 95px; object-fit: contain; }
+    footer p { color: var(--muted); font-size: 13px; margin-top: 7px; }
+    .floating-whatsapp {
+      position: fixed; right: 18px; bottom: 18px; z-index: 30;
+      width: 56px; height: 56px; display: grid; place-items: center;
+      background: var(--green); color: white; border-radius: 50%;
+      text-decoration: none; font-size: 26px; box-shadow: 0 4px 18px #0009;
+    }
+    @media (max-width: 800px) {
+      .menu-button { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 82px; left: 0; right: 0;
+        padding: 20px 5%; background: #101010; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .nav { min-height: 72px; }
+      .brand img { width: 66px; height: 66px; }
+      .nav-links { top: 72px; }
+      .header-book { padding: 9px 12px; font-size: 13px; }
+      section { padding: 62px 0; }
+      .cards, .gallery { grid-template-columns: 1fr; }
+      .gallery img { height: 250px; }
+      .about-image { height: 280px; }
+      .booking-form { padding: 20px; }
+      .hero { min-height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="A Moment Studio'z home">
+        <img src="logo.png" alt="A Moment Studio'z logo">
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+        <a href="#gallery">Gallery</a><a href="#booking">Booking</a><a href="#contact">Contact</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <a class="button header-book" href="https://wa.me/917898863760">Book Now</a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">WELCOME TO A MOMENT STUDIO'Z</div>
+        <h1>Every Picture Tells a <span>Beautiful Story.</span></h1>
+        <p>We capture your precious moments with creativity and care — turning weddings, celebrations and special events into memories you can revisit forever.</p>
+        <div class="button-row">
+          <a class="button" href="#gallery">Explore Gallery</a>
+          <a class="button button-outline" href="#booking">Book Your Shoot</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <img class="about-image" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85" alt="Wedding couple photography">
+        <div class="about-copy">
+          <div class="eyebrow">ABOUT OUR STUDIO</div>
+          <h2>A Moment. A Memory. <span class="gold">Forever.</span></h2>
+          <p>Welcome to A Moment Studio'z — photography and videography for the occasions that matter most.</p>
+          <p>From wedding celebrations to pre-wedding shoots and special events, our aim is to preserve real emotions and meaningful moments.</p>
+          <p><strong class="gold">Photography &amp; Videography</strong></p>
+          <a class="button" href="#contact">Contact Our Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="services">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">WHAT WE OFFER</div><h2>Our Photography Services</h2><p>Choose a service for your special occasion.</p></div>
+        <div class="cards">
+          <article class="card service-card"><div class="service-icon">💍</div><h3>Wedding Photography</h3><p>Beautiful photographs capturing the moments and emotions of your wedding.</p></article>
+          <article class="card service-card"><div class="service-icon">🎥</div><h3>Cinematic Videography</h3><p>Cinematic films to tell the story of your special day.</p></article>
+          <article class="card service-card"><div class="service-icon">❤️</div><h3>Pre-Wedding Shoot</h3><p>Creative couple photography before your wedding celebration.</p></article>
+          <article class="card service-card"><div class="service-icon">🎉</div><h3>Birthday Photography</h3><p>Preserve the smiles, details and joy of birthday celebrations.</p></article>
+          <article class="card service-card"><div class="service-icon">🚁</div><h3>Drone Photography</h3><p>Aerial photography and video coverage, subject to location permissions.</p></article>
+          <article class="card service-card"><div class="service-icon">📷</div><h3>Event Photography</h3><p>Photography coverage for family, cultural and other special events.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">OUR WORK</div><h2>Photography Gallery</h2><p>These are sample images. Replace them with the studio's own work before publishing.</p></div>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Sample wedding ceremony">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85" alt="Sample wedding celebration">
+          <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85" alt="Sample wedding details">
+          <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=85" alt="Sample photographer with camera">
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85" alt="Sample couple portrait">
+          <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85" alt="Sample event photography">
+        </div>
+        <div class="center"><a class="button" href="https://www.instagram.com/amomentstudioz9425/" target="_blank" rel="noopener noreferrer">See More on Instagram</a></div>
+      </div>
+    </section>
+
+    <section class="dark-section">
+      <div class="container video-panel">
+        <div class="eyebrow">WATCH OUR VIDEOS</div>
+        <h2>Stories Through Our Lens</h2>
+        <p>Visit our YouTube channel to explore studio videos and cinematic work.</p>
+        <a class="button" href="https://www.youtube.com/@Amomentstudioz" target="_blank" rel="noopener noreferrer">▶ Visit Our YouTube Channel</a>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">BOOK YOUR MOMENT</div><h2>Send a Booking Enquiry</h2><p>Fill in the details and continue to WhatsApp to send your enquiry.</p></div>
+        <form class="booking-form" id="bookingForm">
+          <label for="customerName">Your name *</label>
+          <input id="customerName" name="customerName" type="text" autocomplete="name" maxlength="80" required>
+          <label for="customerPhone">Your contact number *</label>
+          <input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{10,16}" maxlength="16" required>
+          <label for="service">Photography service *</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Wedding Photography</option><option>Cinematic Videography</option>
+            <option>Pre-Wedding Shoot</option><option>Birthday Photography</option>
+            <option>Drone Photography</option><option>Event Photography</option>
+          </select>
+          <label for="eventDate">Event date</label>
+          <input id="eventDate" name="eventDate" type="date">
+          <label for="details">Event details (optional)</label>
+          <textarea id="details" name="details" rows="4" maxlength="500" placeholder="Tell us about your event..."></textarea>
+          <button class="button" type="submit">Send Enquiry on WhatsApp</button>
+          <p class="form-note">This form opens WhatsApp with your message. It does not save enquiries to Google Sheets yet.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="dark-section" id="contact">
+      <div class="container contact-panel">
+        <div class="eyebrow">GET IN TOUCH</div>
+        <h2>Contact A Moment Studio'Z</h2>
+        <p>Photography &amp; Videography · Hemant Singh Baghawat</p>
+        <p><strong class="gold">+91 78988 63760</strong></p>
+        <div class="social-links">
+          <a class="button" href="https://wa.me/917898863760">WhatsApp</a>
+          <a class="button button-outline" href="tel:+917898863760">Call Now</a>
+          <a class="button button-outline" href="https://www.instagram.com/amomentstudioz9425/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="button button-outline" href="https://www.youtube.com/@Amomentstudioz" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img class="footer-logo" src="logo.png" alt="A Moment Studio'z logo">
+    <p>SAVE YOUR MEMORIES</p>
+    <p>Photography | Videography | Cinematic Films</p>
+    <p>© <span id="year"></span> A MOMENT STUDIO'Z. All Rights Reserved.</p>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/917898863760" aria-label="Chat with A Moment Studio'z on WhatsApp">✆</a>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('bookingForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('eventDate').value || 'Not specified';
+      const details = document.getElementById('details').value.trim() || 'Not specified';
+
+      const message = [
+        "Hello A MOMENT STUDIO'Z, I would like to enquire about a booking.",
+        `Name: ${name}`,
+        `Contact number: ${phone}`,
+        `Service: ${service}`,
+        `Event date: ${date}`,
+        `Details: ${details}`
+      ].join('\n');
+
+      const whatsappUrl = 'https://wa.me/917898863760?text=' + encodeURIComponent(message);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
